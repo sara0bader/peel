@@ -4,7 +4,7 @@
 
 Photos stay on your device. No account, credits or watermarks.
 
-**[Download Peel for free](https://github.com/sara0bader/peel/releases/latest/download/Peel.zip)** · [Release notes](https://github.com/sara0bader/peel/releases/latest)
+**[Download Peel for free](https://github.com/sara0bader/peel/raw/refs/heads/main/downloads/Peel.zip)** · [Release notes](https://github.com/sara0bader/peel/releases/latest)
 
 Unzip `Peel.zip`, then double-click `Peel.html` to open it in a recent desktop browser. Choose **Try a sample** to edit the bag below. Keep the file on your computer to use Peel offline.
 

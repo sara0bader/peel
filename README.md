@@ -4,7 +4,9 @@
 
 Photos stay on your device. No account, credits or watermarks.
 
-**Open Peel** by unzipping `Peel.zip` and double-clicking `Peel.html` in a recent desktop browser. Choose **Try a sample** to edit the bag below.
+**[Download Peel for free](https://github.com/sara0bader/peel/releases/latest/download/Peel.zip)** · [Release notes](https://github.com/sara0bader/peel/releases/latest)
+
+Unzip `Peel.zip`, then double-click `Peel.html` to open it in a recent desktop browser. Choose **Try a sample** to edit the bag below. Keep the file on your computer to use Peel offline.
 
 ![Peel’s Compare slider shows the original bag on the left and the same bag on a white background on the right. The controls include background colors, edge brushes, lighting and download options.](media/editor.jpg)
 

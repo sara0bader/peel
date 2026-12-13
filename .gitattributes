@@ -1,0 +1,8 @@
+* text=auto
+*.woff2 binary
+*.wasm binary
+*.onnx binary
+*.jpg binary
+engine/ort.wasm.bundle.min.mjs -text linguist-vendored
+docs/index.html -text linguist-generated
+docs/segment.js -text linguist-generated

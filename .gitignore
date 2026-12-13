@@ -1,0 +1,7 @@
+node_modules/
+engine/segment.js
+/Peel.html
+/Peel.zip
+*.log
+.env*
+.DS_Store

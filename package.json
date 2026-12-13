@@ -1,0 +1,15 @@
+{
+  "name": "peel-background-remover",
+  "private": true,
+  "scripts": {
+    "build": "node engine/build.mjs && node build.cjs",
+    "start": "node server.cjs",
+    "test": "node engine/test.cjs && node tests/browser.cjs"
+  },
+  "devDependencies": {
+    "lucide": "0.468.0",
+    "jszip": "3.10.1",
+    "playwright": "^1.55.0"
+  },
+  "version": "1.0.0"
+}

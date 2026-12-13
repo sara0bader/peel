@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f8fb">
+  <title>Peel — Free product photo editor for online shops and secondhand sellers</title>
+  <meta name="description" content="Edit product photos in your browser. Remove backgrounds, soften harsh light and download full-size images in a batch. Free, with no account or photo uploads.">
+  <meta property="og:title" content="Peel — Product photos, ready to list">
+  <meta property="og:description" content="A free photo editor for e-commerce and secondhand sellers. Edit an entire listing on your device.">
+  <meta property="og:type" content="website">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; worker-src blob:; connect-src blob:; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:image/svg+xml;base64,{{FAVICON}}">
+  <style>{{CSS}}</style>
+</head>
+<body>
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">{{SYMBOLS}}</svg>
+  <header>
+    <div class="wrap head">
+      <div class="brand">{{LOGO}}Peel</div>
+      <span class="privacy">{{LockKeyhole}} Photos stay on your device</span>
+      <button class="help link" id="help">{{CircleHelp}} How it works</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="titlebar">
+      <h1>Photo editor</h1>
+      <button class="button primary" id="add">{{Plus}} Add photos</button>
+    </div>
+    <div id="empty">
+      <section class="intro">
+        <h1>Product photos,<br><em>ready to list.</em></h1>
+        <p>Remove backgrounds, soften harsh light and download a whole batch of photos for your shop or secondhand listings.</p>
+        <div class="actions">
+          <button class="button primary" id="choose">{{ImagePlus}} Choose photos</button>
+          <button class="link" id="sample">Try a sample {{ArrowRight}}</button>
+        </div>
+        <div class="formats">Drag and drop or paste images · JPG, PNG, WebP</div>
+        <div class="benefits"><span>{{Check}} Free to use</span><span>{{Check}} No account</span><span>{{Check}} No watermark</span></div>
+      </section>
+      <div id="showcase">
+        <img src="data:image/jpeg;base64,{{CUTOUT}}" alt="Red handbag on white after background removal" draggable="false">
+        <img id="sample-image" src="data:image/jpeg;base64,{{SAMPLE}}" alt="Original sample with a strong cast shadow" draggable="false">
+        <div class="line"><span>{{ChevronsLeftRight}}</span></div>
+        <div class="tags" aria-hidden="true"><span>Before</span><span>After</span></div>
+        <input id="reveal" type="range" min="0" max="100" value="44" aria-label="Reveal original sample photo">
+      </div>
+    </div>
+    <noscript>Enable JavaScript to edit photos on this device.</noscript>
+    <div class="workspace" id="workspace" hidden>
+      <section id="stage" aria-label="Photo preview">
+        <div id="sheet" class="checks">
+          <canvas id="output" aria-label="Edited photo"></canvas>
+          <div id="comparison" hidden>
+            <canvas id="before" aria-label="Original photo"></canvas>
+            <div class="line"><span>{{ChevronsLeftRight}}</span></div>
+            <input id="split" type="range" min="0" max="100" value="50" aria-label="Reveal original photo">
+          </div>
+          <div id="cursor" hidden></div>
+        </div>
+        <div class="top-tools">
+          <button class="floating" id="compare" aria-pressed="false" title="Compare with the original">{{Columns2}} Compare</button>
+          <button class="floating square" id="expand" title="Expand preview" aria-label="Expand preview">{{Maximize}}</button>
+        </div>
+        <button id="prev" class="floating step" aria-label="Previous photo" title="Previous photo">{{ChevronLeft}}</button>
+        <button id="next" class="floating step" aria-label="Next photo" title="Next photo">{{ChevronRight}}</button>
+        <div class="bottom-tools">
+          <div id="zoom" class="floating">
+            <button id="minus" aria-label="Zoom out">{{Minus}}</button>
+            <button id="scale" aria-label="Reset zoom" title="Reset zoom">100%</button>
+            <button id="plus" aria-label="Zoom in">{{Plus}}</button>
+          </div>
+          <span id="dims"></span>
+        </div>
+        <div id="processing" hidden><div class="spinner"></div>Preparing photo…</div>
+        <div id="warning" hidden>Couldn’t separate the background. Use Refine edges to erase it by hand.</div>
+      </section>
+      <section class="film" aria-label="Photos">
+        <div id="strip"></div>
+        <button id="clear" class="link" aria-label="Clear all photos" title="Clear all photos">{{Trash2}} Clear all</button>
+      </section>
+      <aside class="panel" id="controls" aria-label="Photo and download settings">
+        <div id="colors">
+          <label class="row setting">Remove background <span id="selection">White</span><input aria-label="Remove background" role="switch" type="checkbox" id="remove-bg" checked></label>
+          <div id="bg-options">
+            <div class="palette" id="palette" role="group" aria-label="Background colors"></div>
+            <button class="button outline wide" id="upload">{{ImagePlus}} Use a background photo</button>
+          </div>
+        </div>
+        <button class="row refine" id="refine">{{Eraser}} Refine edges {{ChevronRight}}</button>
+        <div class="adjustments">
+          <label class="row setting">{{Sun}} Natural light<input role="switch" type="checkbox" id="light"></label>
+          <div id="brightness" hidden>
+            <label class="row" for="strength">Strength <output id="strength-label" for="strength">85%</output></label>
+            <input id="strength" type="range" min="0" max="100" value="85">
+          </div>
+          <label class="row apply">Apply to all photos<input role="switch" type="checkbox" id="all" checked></label>
+        </div>
+        <div class="export">
+          <div class="row">
+            <label for="format">File format</label>
+            <div class="format">
+              <select id="format" aria-label="File format">
+                <option value="png">PNG</option><option value="jpg">JPG</option>
+              </select>{{ChevronDown}}
+            </div>
+          </div>
+          <div id="png-note" hidden>Transparent photos use PNG.</div>
+          <button class="button primary wide" id="download">{{Download}} Download photo</button>
+          <button class="button outline wide" id="batch">{{FolderDown}} <span>Download all</span></button>
+        </div>
+      </aside>
+      <aside class="panel" id="brushes" hidden aria-label="Refine edges">
+        <div class="row"><h2>Refine edges</h2><button class="link" id="cancel">Cancel</button></div>
+        <p>Brush over the photo to remove leftover background or bring back parts of your item.</p>
+        <div id="tools">
+          <button class="button outline" data-tool="erase" aria-pressed="true">{{Eraser}} Erase</button>
+          <button class="button outline" data-tool="restore" aria-pressed="false">{{Brush}} Restore</button>
+          <button class="button outline" data-tool="move" aria-pressed="false" title="Pan while zoomed" aria-label="Pan while zoomed">{{Hand}}</button>
+        </div>
+        <label class="row" for="size">Brush size <span id="size-label">30 px</span></label>
+        <input type="range" id="size" min="2" max="120" value="30">
+        <div class="row history">
+          <button class="link" id="undo">{{Undo2}} Undo</button>
+          <button class="link" id="redo">{{Redo2}} Redo</button>
+          <button class="link" id="reset">{{RotateCcw}} Reset</button>
+        </div>
+        <p class="hint">Zoom in for fine details. Choose the hand to move around.</p>
+        <button class="button primary wide" id="done">{{Check}} Done</button>
+      </aside>
+    </div>
+  </main>
+  <input id="files" type="file" accept="image/*" multiple hidden>
+  <input id="backdrop" type="file" accept="image/*" hidden>
+  <dialog id="instructions">
+    <div class="row"><h2>How it works</h2><button class="close link" aria-label="Close">{{X}}</button></div>
+    <ol>
+      <li><b>Add your photos</b><p>Choose, drop or paste photos. Peel removes each background automatically, right in your browser.</p></li>
+      <li><b>Pick a background</b><p>Choose white, transparency, a color or your own photo. Turn off Remove background to keep the original scene.</p></li>
+      <li><b>Adjust the light if needed</b><p>Natural light softens shadows and bright spots. Turn off Apply to all photos to edit one shot at a time.</p></li>
+      <li><b>Check the details</b><p>Use Compare to check colors, wear and edges against the original. Use Refine edges to erase or restore details.</p></li>
+      <li><b>Save your photos</b><p>Download one image or a ZIP of the set. PNG preserves detail and supports transparency. JPG makes smaller files.</p></li>
+    </ol>
+    <p class="footnote">{{LockKeyhole}} Free and private. Save your changes before leaving this page.</p>
+    <button class="button primary wide close">Got it</button>
+  </dialog>
+  <dialog id="confirm">
+    <h2>Clear all photos?</h2>
+    <p>This clears your edits from the workspace. Your original files stay on your device.</p>
+    <div class="row">
+      <button class="button outline close">Cancel</button>
+      <button class="button remove" id="confirm-clear">Clear all</button>
+    </div>
+  </dialog>
+  <div id="drop" hidden>{{ImagePlus}} Drop photos to add them</div>
+  <div id="toast" role="status" hidden></div>
+  <script>{{ZIP}}</script>
+  {{ENGINE}}
+  <script>{{WOOD}}</script>
+  <script>{{LIGHT}}</script>
+  <script>{{APP}}</script>
+  <script>
+    const reveal = document.getElementById('reveal');
+    reveal.oninput = () => document.getElementById('showcase').style.setProperty('--split',reveal.value+'%');
+    document.getElementById('sample').onclick = () => {
+      const base64 = document.getElementById('sample-image').src.split(',')[1];
+      const bytes = Uint8Array.from(atob(base64), char => char.charCodeAt(0));
+      const file = new File([bytes], 'sample.jpg', {type:'image/jpeg'});
+      document.dispatchEvent(new CustomEvent('peel-demo', {detail:file}));
+    };
+  </script>
+  <script type="text/plain" id="third-party-notices">{{LICENSES}}</script>
+</body>
+</html>

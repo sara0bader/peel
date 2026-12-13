@@ -1,0 +1,100 @@
+{
+  "patches": {
+    "litR": [
+      948,
+      430
+    ],
+    "strapR": [
+      858,
+      430
+    ],
+    "litL": [
+      363,
+      440
+    ],
+    "strapL": [
+      273,
+      440
+    ],
+    "litB": [
+      1040,
+      837
+    ],
+    "body": [
+      951,
+      837
+    ],
+    "leather": [
+      470,
+      760
+    ]
+  },
+  "box": 24,
+  "results": [
+    {
+      "tool": "Original",
+      "litR": 196.3,
+      "strapR": 94.1,
+      "litL": 200.7,
+      "strapL": 91.6,
+      "litB": 191.5,
+      "body": 84.2,
+      "leather": 73.8,
+      "gapRight": 102.2,
+      "gapLeft": 109.1,
+      "gapBody": 107.2
+    },
+    {
+      "tool": "RawTherapee",
+      "litR": 206.3,
+      "strapR": 109.1,
+      "litL": 209.9,
+      "strapL": 106.6,
+      "litB": 204.3,
+      "body": 105.2,
+      "leather": 96.8,
+      "gapRight": 97.2,
+      "gapLeft": 103.3,
+      "gapBody": 99.1
+    },
+    {
+      "tool": "GEGL",
+      "litR": 180.7,
+      "strapR": 80,
+      "litL": 185,
+      "strapL": 79.3,
+      "litB": 179.1,
+      "body": 85.5,
+      "leather": 86.9,
+      "gapRight": 100.7,
+      "gapLeft": 105.7,
+      "gapBody": 93.7
+    },
+    {
+      "tool": "OpenCV",
+      "litR": 194.2,
+      "strapR": 104.9,
+      "litL": 198.2,
+      "strapL": 104.8,
+      "litB": 191.4,
+      "body": 98.6,
+      "leather": 94.7,
+      "gapRight": 89.3,
+      "gapLeft": 93.4,
+      "gapBody": 92.8
+    },
+    {
+      "tool": "Peel",
+      "litR": 203.9,
+      "strapR": 149,
+      "litL": 205.3,
+      "strapL": 146.5,
+      "litB": 200.8,
+      "body": 139.1,
+      "leather": 80.5,
+      "gapRight": 54.8,
+      "gapLeft": 58.8,
+      "gapBody": 61.7
+    }
+  ]
+}

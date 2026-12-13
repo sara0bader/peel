@@ -1,0 +1,19 @@
+[Version]
+AppVersion=5.11
+Version=351
+
+[Shadows & Highlights]
+Enabled=true
+Highlights=23
+HighlightTonalWidth=45
+Shadows=31
+ShadowTonalWidth=32
+Radius=45
+Lab=true
+
+[Luminance Curve]
+Enabled=true
+LCurve=1;0;0.009;0.06;0.089;0.20;0.247;0.48;0.56;0.66;0.743;0.85;0.891;1;0.985;
+
+[Color Management]
+OutputProfile=RTv4_sRGB
